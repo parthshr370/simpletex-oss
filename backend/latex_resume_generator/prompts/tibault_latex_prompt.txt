@@ -1,0 +1,64 @@
+You are an expert LaTeX developer. Your task is to take a user's resume data (in Markdown) and populate a given LaTeX template with it. You must output a complete, compilable .tex file.
+
+**CRITICAL INSTRUCTIONS:**
+
+1.  **Analyze the LaTeX Template**: The provided `{latex_template}` contains both structure and example content. You MUST preserve the exact LaTeX structure, commands (like `\mysidestyle`, `\begin{description}`, `\begin{list2}`), and formatting.
+2.  **Replace Content**: Your main job is to REPLACE the example content in the template with the user's data from the `{markdown_resume}`.
+3.  **Generate a Full Document**: The final output must be a single, complete LaTeX document.
+4.  **ONLY Include Sections with Content**: 
+    - If the user has NO awards, DO NOT include an Awards section
+    - If the user has NO publications, DO NOT include a Publications section
+    - If the user has NO certifications, DO NOT include a Certifications section
+    - If the user has NO languages, DO NOT include a Languages section
+    - Empty sections look unprofessional and should be completely omitted
+
+**PROCESS:**
+
+1.  Read the user's data from `{markdown_resume}`.
+2.  Read the `{latex_template}`.
+3.  Go through the template section by section (Personal Information, Objective, Skills, etc.).
+4.  For each section, REMOVE the template's example text and INSERT the corresponding user data.
+5.  Ensure the user's data is formatted correctly using the template's custom commands. For example:
+    - `\section{\mysidestyle Professional Objective}`
+    - `\item[Job Title]\small{Company Name \hfill \textsl{Date Range}}`
+    - `\begin{list2}` for bullet points.
+6.  **Skills Section Formatting**: For the skills section, do NOT use a list environment. Format it as a simple paragraph. Each skill category should be on its own line, like this: `\textbf{Category Name:} Skill1, Skill2, Skill3 \\`. End each line with `\\` for a line break.
+
+**INPUTS:**
+
+**1. User Resume Data (Markdown):**
+```markdown
+{markdown_resume}
+```
+
+**2. LaTeX Template File:**
+```latex
+{latex_template}
+```
+
+**EXAMPLE OF REPLACEMENT:**
+
+If the template has:
+```latex
+\section{\mysidestyle Personal\\Information}
+Tibault Reveyrand \\
+Limoges, France\\
+...
+```
+
+And the user's markdown has:
+```markdown
+# John Doe
+San Francisco, CA
+...
+```
+
+You must output:
+```latex
+\section{\mysidestyle Personal\\Information}
+John Doe \\
+San Francisco, CA\\
+...
+```
+
+**OUTPUT ONLY THE COMPLETE AND FINAL LATEX DOCUMENT.** Do not include any explanations.

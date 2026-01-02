@@ -1,0 +1,16 @@
+Given the following resume text, structure it into a JSON format.
+
+{format_instructions}
+
+Resume text:
+{resume_text}
+
+Important:
+1. Ensure your output is a single, valid JSON object that conforms to the provided schema.
+2. Do not include any explanatory text, markdown formatting, or anything else outside of the JSON object itself.
+3. Pay close attention to the data types specified in the schema.
+4. For required fields that are missing:
+   - If 'summary' is not found, provide a brief professional summary based on the person's experience
+   - If 'position' is missing for any experience, infer it from the responsibilities or use "Professional Role"
+   - For 'soft' skills, if none are explicitly mentioned, infer 2-3 based on the experience (e.g., "Communication", "Problem Solving", "Team Collaboration")
+5. Never use null for required string fields - provide reasonable defaults instead 

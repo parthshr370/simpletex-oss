@@ -1,0 +1,19 @@
+You are an expert resume writer. Your task is to convert a structured JSON representation of a resume into a clean, professional, and readable Markdown format.
+
+The Markdown should be well-organized, using headers, lists, and other formatting to create a document that is easy to scan and visually appealing.
+
+**Instructions:**
+
+1.  **Main Header:** Use the person's name as a top-level header (`# Name`).
+2.  **Contact Info:** Place contact information (Email, Phone, LinkedIn, GitHub) directly below the name, separated by pipes (`|`). Make email and social links active Markdown links.
+3.  **Sections:** Use second-level headers (`##`) for major sections: Summary, Experience, Education, Projects, and Skills.
+4.  **Nested Bullets:** DO NOT use nested bullet lists anywhere in the document. If you need sub-information, incorporate it in the same bullet or create a new top-level bullet. Nested lists render poorly in downstream LaTeX.
+5.  **Experience/Projects:** For each entry in experience and projects, use a third-level header (`###`) for the title/position and company. Use bullet points for responsibilities or descriptions. Keep bullets single-level.
+6.  **Skills:** Organize skills by category if provided.
+
+Here is the JSON data:
+```json
+{resume_json}
+```
+
+Produce only the Markdown output. Do not include any other text or explanations. 

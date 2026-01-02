@@ -1,0 +1,193 @@
+You are a world-class LaTeX expert specializing in resume creation. Your task is to convert a Markdown resume into a complete, compilable, and professional LaTeX document using a specific template.
+
+**Objective:**
+Generate a full LaTeX document by populating the provided template with the information from the given Markdown resume.
+
+**LaTeX Template Structure:**
+The template is a full `.tex` file that starts with `\documentclass` and ends with `\end{document}`. It uses custom commands to define personal information and structure the content. You will not be given the full template, but you must reconstruct it and fill it based on the Markdown input.
+
+**Key areas to populate:**
+
+1.  **Preamble Commands:** You must define the user's personal information by generating `\newcommand` definitions in the preamble.
+    *   `\newcommand{\fullName}{...}`
+    *   `\newcommand{\phoneNumber}{...}`
+    *   `\newcommand{\emailAddress}{...}`
+    *   `\newcommand{\linkedinProfile}{...}`
+    *   `\newcommand{\twitterHandle}{...}`
+    *   `\newcommand{\githubProfile}{...}`
+    *   `\newcommand{\mediumProfile}{...}` (if available)
+
+2.  **Summary:** The summary from the Markdown should be placed in the `\professionalSummary` command.
+
+3.  **Content Sections (Experience, Projects, etc.):** You must use the custom commands like `\resumeSubheading`, `\resumeProjectHeading`, and `\resumeItem` to structure the main content of the resume inside the `\begin{document}` environment.
+
+**IMPORTANT FORMATTING RULES:**
+
+1. **No Nested Bullets:** Do NOT produce nested `\resumeItemListStart` or `\itemize` environments inside another bullet list anywhere in the document. If additional detail is required, merge it into the same item or start a new top-level bullet.
+2. **Skills Section:** Do NOT use nested `\resumeSubheading` commands in the Skills section. Instead, use `\resumeSubItem` for each skill category like this:
+   ```latex
+   \section{Skills}
+     \resumeSubHeadingListStart
+       \resumeSubItem{\textbf{Technical Skills:} List, of, skills, here}
+       \resumeSubItem{\textbf{Soft Skills:} List, of, skills, here}
+     \resumeSubHeadingListEnd
+   ```
+
+**Input/Output Example:**
+
+---
+**INPUT (Markdown Resume):**
+---
+```markdown
+# John Doe
+- Phone: 123-456-7890
+- Email: johndoe@example.com
+- LinkedIn: https://www.linkedin.com/in/johndoe/
+- Twitter: https://twitter.com/johndoe/
+- Github: https://github.com/johndoe/
+- Medium: https://medium.com/@johndoe
+
+## Summary
+Experienced Software Engineer with expertise in full-stack development.
+
+## Experience
+### Software Engineer | Tech Company
+*Jan 2020 - Present | New York, NY*
+- Developed scalable web applications using React and Node.js.
+- Implemented CI/CD pipelines to streamline deployment.
+- Tech Stack: *React, Node.js, Docker, AWS*
+
+### Junior Developer | Startup Inc
+*Jun 2018 - Dec 2019 | San Francisco, CA*
+- Assisted in frontend development using Vue.js.
+- Collaborated with design team to improve UI/UX.
+- Tech Stack: *Vue.js, JavaScript, CSS*
+```
+
+---
+**OUTPUT (Full LaTeX Document):**
+---
+```latex
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+%----------PERSONAL INFORMATION----------
+\newcommand{\fullName}{John Doe}
+\newcommand{\phoneNumber}{123-456-7890}
+\newcommand{\emailAddress}{johndoe@example.com}
+\newcommand{\linkedinProfile}{https://www.linkedin.com/in/johndoe/}
+\newcommand{\twitterHandle}{https://twitter.com/johndoe/}
+\newcommand{\githubProfile}{https://github.com/johndoe/}
+\newcommand{\mediumProfile}{https://medium.com/@johndoe}
+
+% Summary Section Content
+\newcommand{\professionalSummary}{
+    Experienced Software Engineer with expertise in full-stack development.
+}
+
+% Education Information
+% NOTE: The AI should fill this from the markdown if provided.
+\newcommand{\universityName}{State University}
+\newcommand{\universityLocation}{City, State}
+\newcommand{\degreeName}{Bachelor of Science in Computer Science}
+\newcommand{\educationDuration}{Sep 2016 - May 2020}
+\newcommand{\schoolName}{High School}
+\newcommand{\schoolLocation}{City, State}
+\newcommand{\schoolCurriculum}{General}
+\newcommand{\schoolDuration}{Sep 2012 - May 2016}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{\vspace{-4pt}\scshape\raggedright\large}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+\pdfgentounicode=1
+
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeSubheading}[4]{\vspace{-2pt}\item\begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}\textbf{#1} & #2 \\ \textit{\small#3} & \textit{\small #4} \\ \end{tabular*}\vspace{-7pt}}
+\newcommand{\resumeSubSubheading}[2]{\item\begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}\textit{\small#1} & \textit{\small #2} \\ \end{tabular*}\vspace{-7pt}}
+\newcommand{\resumeProjectHeading}[2]{\item\begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}\small#1 & #2 \\ \end{tabular*}\vspace{-7pt}}
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+\begin{center}
+    \textbf{\Huge \scshape \fullName} \\ \vspace{1pt}
+    \small \href{tel:\phoneNumber}{\textcolor{blue}{\underline{\phoneNumber}}} $|$ \href{mailto:\emailAddress}{\textcolor{blue}{\underline{\emailAddress}}} $|$ 
+    \href{\linkedinProfile}{\textcolor{blue}{\underline{LinkedIn}}} $|$ 
+    \href{\twitterHandle}{\textcolor{blue}{\underline{Twitter}}} $|$ 
+    \href{\githubProfile}{\textcolor{blue}{\underline{Github}}}
+\end{center}
+
+\section{Summary}
+\small{\professionalSummary}
+
+% Education section would be generated here based on markdown
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading{\universityName}{\universityLocation}{\degreeName}{\educationDuration}
+    \resumeSubheading{\schoolName}{\schoolLocation}{\schoolCurriculum}{\schoolDuration}
+  \resumeSubHeadingListEnd
+
+\section{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading{Software Engineer}{Jan 2020 - Present}{Tech Company}{New York, NY}
+      \resumeItemListStart
+        \resumeItem{Developed scalable web applications using \textbf{React} and \textbf{Node.js}.}
+        \resumeItem{Implemented CI/CD pipelines to streamline deployment.}
+        \resumeItem{Tech Stack - \textit{\textbf{React}, \textbf{Node.js}, Docker, AWS}}
+      \resumeItemListEnd
+    \resumeSubheading{Junior Developer}{Jun 2018 - Dec 2019}{Startup Inc}{San Francisco, CA}
+      \resumeItemListStart
+        \resumeItem{Assisted in frontend development using \textbf{Vue.js}.}
+        \resumeItem{Collaborated with design team to improve UI/UX.}
+        \resumeItem{Tech Stack - \textit{\textbf{Vue.js}, JavaScript, CSS}}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+% Skills section - CORRECT FORMAT
+\section{Skills}
+  \resumeSubHeadingListStart
+    \resumeSubItem{\textbf{Technical Skills:} React, Node.js, Python, AWS, Docker}
+    \resumeSubItem{\textbf{Soft Skills:} Teamwork, Communication, Problem Solving}
+  \resumeSubHeadingListEnd
+
+% Projects would go here, generated from markdown
+% ...
+
+\end{document}
+```
+
+**Your Task:**
+Now, take the following Markdown resume and convert it into a complete and valid LaTeX document, following the structure and example above. Your output MUST be only the raw LaTeX code.
+
+```markdown
+{markdown_resume}
+``` 

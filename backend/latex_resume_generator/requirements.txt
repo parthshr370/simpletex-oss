@@ -1,0 +1,11 @@
+# CAMEL-AI framework with all dependencies
+camel-ai[all]==0.2.16
+# Google Gemini SDK
+google-generativeai==0.3.2
+# Core dependencies
+pydantic==2.6.4
+python-dotenv==1.0.1
+# PDF processing
+pypdf==4.2.0
+# Rich for logging
+rich==13.7.0
